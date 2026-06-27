@@ -1,0 +1,15 @@
+# =============================================================================
+# ROBOTS.TXT for Hotel Ratangarh Palace
+# =============================================================================
+# This file tells search engine crawlers which pages to index.
+# Update the Sitemap URL with your actual domain before deployment.
+# =============================================================================
+
+User-agent: *
+Allow: /
+
+# Sitemap - Update with your actual domain
+Sitemap: https://hotelratangarhpalace.com/sitemap.xml
+
+# Crawl-delay for polite crawling (optional, not all bots respect this)
+Crawl-delay: 1

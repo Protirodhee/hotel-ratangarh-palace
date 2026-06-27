@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply font-sans text-ivory-300 bg-heritage-bg;
+    font-size: 16px;
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-serif text-ivory-100;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    @apply bg-gold-500/30 text-ivory-50;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.gold.500');
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .section-label {
+    @apply text-[11px] font-sans font-medium tracking-widest uppercase text-gold-400;
+  }
+
+  .display-heading {
+    @apply font-serif font-light text-ivory-100 tracking-tight;
+  }
+
+  .body-text {
+    @apply font-sans text-ivory-400 leading-relaxed;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-heritage-bg font-sans text-[11px] font-semibold tracking-widest uppercase transition-all duration-500 ease-premium hover:shadow-gold;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-3 px-8 py-4 border border-gold-500/40 text-gold-300 font-sans text-[11px] font-medium tracking-widest uppercase bg-transparent transition-all duration-500 ease-premium hover:bg-gold-500/10 hover:border-gold-400 hover:text-gold-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 text-ivory-400 font-sans text-[11px] font-medium tracking-widest uppercase border-b border-ivory-600 pb-1 transition-all duration-400 ease-premium hover:text-gold-400 hover:border-gold-500;
+  }
+
+  .divider {
+    @apply w-12 h-px bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 my-5;
+  }
+
+  .card-base {
+    @apply bg-heritage-card border border-heritage-border transition-all duration-700 ease-premium;
+  }
+
+  .card-hover {
+    @apply card-base hover:border-gold-500/30 hover:shadow-card-hover;
+  }
+
+  .img-cover {
+    @apply w-full h-full object-cover;
+  }
+
+  .section-dark {
+    @apply bg-heritage-bg;
+  }
+
+  .section-gradient {
+    @apply bg-gradient-to-b from-heritage-bg via-heritage-surface to-heritage-bg;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .ease-luxury {
+    transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .ease-premium {
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .text-gold {
+    @apply bg-gradient-to-r from-gold-300 via-gold-200 to-gold-400 bg-clip-text text-transparent;
+  }
+}
+
+[id] {
+  scroll-margin-top: 88px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F1115;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #B08D57 0%, #9A7A4C 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #D4AF6A 0%, #B08D57 100%);
+}
+
+.glass-nav {
+  background: rgba(15, 17, 21, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(176, 141, 87, 0.15);
+}
+
+.text-shadow-soft {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
